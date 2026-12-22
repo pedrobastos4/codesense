@@ -1,0 +1,167 @@
+# Regras próprias do CodeSense: embarcadas para que a análise não dependa de rede.
+rules:
+  - id: py-sql-injection
+    languages: [python]
+    severity: ERROR
+    message: A consulta SQL é montada com texto interpolado. Se algum valor vier de fora, é possível alterar a consulta.
+    metadata: {title: "SQL montado com interpolação", severity: high, confidence: medium, cwe: CWE-89, fix: "Passe os valores como parâmetros do driver ou use o ORM."}
+    patterns:
+      - pattern-either:
+          - pattern: $C.execute(f"...{$X}...", ...)
+          - pattern: $C.execute("..." % $X, ...)
+          - pattern: $C.execute("..." + $X, ...)
+          - pattern: $C.execute("...".format(...), ...)
+          - patterns:
+              - pattern: $C.execute($Q, ...)
+              - pattern-inside: |
+                  $Q = f"...{$X}..."
+                  ...
+          - patterns:
+              - pattern: $C.execute($Q, ...)
+              - pattern-inside: |
+                  $Q = "..." + $X
+                  ...
+  - id: py-subprocess-shell
+    languages: [python]
+    severity: ERROR
+    message: O comando passa pelo shell e não é uma constante. Metacaracteres em um valor externo executariam outros comandos.
+    metadata: {title: "Comando de shell com valor dinâmico", severity: high, confidence: high, cwe: CWE-78, fix: "Passe uma lista de argumentos e remova shell=True."}
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$F($CMD, ..., shell=True, ...)
+          - pattern: os.system($CMD)
+          - pattern: os.popen($CMD, ...)
+      - pattern-not: subprocess.$F("...", ..., shell=True, ...)
+      - pattern-not: os.system("...")
+      - pattern-not: os.popen("...", ...)
+  - id: py-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: eval/exec executa qualquer código contido no valor recebido.
+    metadata: {title: "Execução dinâmica de código", severity: high, confidence: medium, cwe: CWE-95, fix: "Use ast.literal_eval para dados ou uma tabela de despacho para comandos."}
+    patterns:
+      - pattern-either:
+          - pattern: eval($X, ...)
+          - pattern: exec($X, ...)
+      - pattern-not: eval("...", ...)
+      - pattern-not: exec("...", ...)
+  - id: py-flask-debug
+    languages: [python]
+    severity: ERROR
+    message: O depurador do Werkzeug permite executar código Python pelo navegador.
+    metadata: {title: "Flask com debug ativo", severity: high, confidence: high, cwe: CWE-489, fix: "Controle debug por variável de ambiente, desligado por padrão."}
+    pattern: $APP.run(..., debug=True, ...)
+  - id: py-jwt-no-verify
+    languages: [python]
+    severity: ERROR
+    message: O token é aceito sem conferir a assinatura, então qualquer pessoa pode forjá-lo.
+    metadata: {title: "JWT aceito sem verificar assinatura", severity: critical, confidence: high, cwe: CWE-347, fix: "Verifique a assinatura e restrinja os algoritmos aceitos."}
+    pattern-either:
+      - pattern: 'jwt.decode(..., options={..., "verify_signature": False, ...}, ...)'
+      - pattern: jwt.decode(..., verify=False, ...)
+  - id: py-tls-no-verify
+    languages: [python]
+    severity: ERROR
+    message: Sem validar o certificado, a conexão pode ser interceptada.
+    metadata: {title: "Verificação TLS desativada", severity: high, confidence: high, cwe: CWE-295, fix: "Remova verify=False; para CA própria, informe o caminho do certificado."}
+    pattern-either:
+      - pattern: requests.$F(..., verify=False, ...)
+      - pattern: httpx.$F(..., verify=False, ...)
+  - id: py-unsafe-yaml
+    languages: [python]
+    severity: ERROR
+    message: yaml.load com carregador inseguro pode instanciar objetos arbitrários.
+    metadata: {title: "yaml.load inseguro", severity: high, confidence: high, cwe: CWE-502, fix: "Use yaml.safe_load."}
+    patterns:
+      - pattern-either:
+          - pattern: yaml.load($X)
+          - pattern: yaml.load($X, Loader=yaml.Loader)
+          - pattern: yaml.load($X, Loader=yaml.UnsafeLoader)
+          - pattern: yaml.unsafe_load(...)
+  - id: js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval e new Function executam qualquer código contido no valor recebido.
+    metadata: {title: "Execução dinâmica de código", severity: high, confidence: medium, cwe: CWE-95, fix: "Use JSON.parse para dados ou um mapa de funções para comandos."}
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: new Function(..., $X)
+      - pattern-not: eval("...")
+  - id: js-inner-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: O valor é interpretado como HTML. Conteúdo vindo do usuário executaria scripts na página.
+    metadata: {title: "HTML inserido sem sanitização", severity: medium, confidence: medium, cwe: CWE-79, fix: "Use textContent ou sanitize com uma biblioteca como DOMPurify."}
+    patterns:
+      - pattern-either:
+          - pattern: $E.innerHTML = $X
+          - pattern: $E.outerHTML = $X
+          - pattern: document.write($X)
+          - pattern: $E.insertAdjacentHTML($P, $X)
+      - pattern-not: $E.innerHTML = "..."
+      - pattern-not: $E.outerHTML = "..."
+      - pattern-not: document.write("...")
+      - pattern-not: $E.insertAdjacentHTML($P, "...")
+  - id: js-dangerous-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: dangerouslySetInnerHTML desativa o escape automático do React.
+    metadata: {title: "dangerouslySetInnerHTML", severity: medium, confidence: medium, cwe: CWE-79, fix: "Renderize como texto ou sanitize o conteúdo antes."}
+    pattern: "<$T ... dangerouslySetInnerHTML={{__html: $X}} ... />"
+  - id: js-command-injection
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: exec passa pelo shell e o comando não é constante.
+    metadata: {title: "Comando de shell com valor dinâmico", severity: high, confidence: medium, cwe: CWE-78, fix: "Use execFile ou spawn com lista de argumentos."}
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern: $CP.exec($CMD, ...)
+                  - pattern: $CP.execSync($CMD, ...)
+              - metavariable-regex:
+                  metavariable: $CP
+                  regex: ^(child_process|childProcess|cp)$
+          - patterns:
+              - pattern-either:
+                  - pattern: exec($CMD, ...)
+                  - pattern: execSync($CMD, ...)
+              - pattern-either:
+                  - pattern-inside: |
+                      import { ..., $E, ... } from "child_process"
+                      ...
+                  - pattern-inside: |
+                      const { ..., $E, ... } = require("child_process")
+                      ...
+      - pattern-not: $CP.exec("...", ...)
+      - pattern-not: $CP.execSync("...", ...)
+      - pattern-not: exec("...", ...)
+      - pattern-not: execSync("...", ...)
+  - id: js-sql-injection
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: A consulta SQL é montada com texto interpolado. Se algum valor vier de fora, é possível alterar a consulta.
+    metadata: {title: "SQL montado com interpolação", severity: high, confidence: medium, cwe: CWE-89, fix: "Use parâmetros da biblioteca de banco."}
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query(`...${$X}...`, ...)
+          - pattern: $DB.query("..." + $X, ...)
+          - pattern: $DB.execute(`...${$X}...`, ...)
+          - pattern: $DB.$queryRawUnsafe(`...${$X}...`, ...)
+  - id: js-tls-no-verify
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Sem validar o certificado, a conexão pode ser interceptada.
+    metadata: {title: "Verificação TLS desativada", severity: high, confidence: high, cwe: CWE-295, fix: "Remova rejectUnauthorized: false."}
+    pattern: "{..., rejectUnauthorized: false, ...}"
+  - id: js-weak-hash
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: MD5 e SHA-1 não resistem a colisões e são rápidos demais para senhas.
+    metadata: {title: "Função de hash insegura", severity: medium, confidence: medium, cwe: CWE-327, fix: "Use SHA-256 para integridade e argon2 ou bcrypt para senhas."}
+    pattern-either:
+      - pattern: $C.createHash("md5")
+      - pattern: $C.createHash("sha1")
+      - pattern: createHash("md5")
+      - pattern: createHash("sha1")

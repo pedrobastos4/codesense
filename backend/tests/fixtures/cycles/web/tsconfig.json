@@ -1,0 +1,4 @@
+{
+  // comentário permitido no tsconfig
+  "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["src/*"] }, },
+}

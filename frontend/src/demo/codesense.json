@@ -1,0 +1,1121 @@
+{
+ "engine": "1.0.0",
+ "score": 89.9,
+ "grade": "B",
+ "sloc": 11157,
+ "findings": 114,
+ "tools": [
+  "Tree-sitter",
+  "Radon",
+  "Ruff",
+  "Semgrep"
+ ],
+ "categories": [
+  {
+   "key": "complexity",
+   "label": "Complexidade",
+   "weight": 0.22,
+   "score": 84.7,
+   "measure": "Achados de complexidade e aninhamento, ponderados, por função",
+   "lost_points": 3.4,
+   "decay": 1.25
+  },
+  {
+   "key": "duplication",
+   "label": "Duplicação",
+   "weight": 0.14,
+   "score": 98.8,
+   "measure": "Fração das linhas analisadas que pertence a blocos duplicados",
+   "lost_points": 0.2,
+   "decay": 6.0
+  },
+  {
+   "key": "static",
+   "label": "Problemas estáticos",
+   "weight": 0.18,
+   "score": 97.3,
+   "measure": "Achados de lint e más práticas por mil linhas de código",
+   "lost_points": 0.5,
+   "decay": 0.045
+  },
+  {
+   "key": "maintainability",
+   "label": "Manutenibilidade",
+   "weight": 0.16,
+   "score": 71.0,
+   "measure": "Achados de tamanho, nomenclatura, código sem uso e organização por mil linhas",
+   "lost_points": 4.6,
+   "decay": 0.05
+  },
+  {
+   "key": "architecture",
+   "label": "Arquitetura",
+   "weight": 0.12,
+   "score": 94.7,
+   "measure": "Fração dos módulos em ciclos, mais módulos com acoplamento excessivo",
+   "lost_points": 0.6,
+   "decay": 4.0
+  },
+  {
+   "key": "security",
+   "label": "Segurança",
+   "weight": 0.18,
+   "score": 95.5,
+   "measure": "Soma ponderada dos achados de segurança, sem diluir pelo tamanho do projeto",
+   "lost_points": 0.8,
+   "decay": 0.02
+  }
+ ],
+ "files": [
+  {
+   "path": "backend/app/__init__.py",
+   "sloc": 1,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/ai/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/ai/chat.py",
+   "sloc": 118,
+   "max_complexity": 18,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/ai/embeddings.py",
+   "sloc": 66,
+   "max_complexity": 5,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/ai/factory.py",
+   "sloc": 43,
+   "max_complexity": 14,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/ai/net.py",
+   "sloc": 22,
+   "max_complexity": 11,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/ai/prompts.py",
+   "sloc": 51,
+   "max_complexity": 7,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/ai/providers.py",
+   "sloc": 121,
+   "max_complexity": 11,
+   "issue_count": 2,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/ai/retrieval.py",
+   "sloc": 63,
+   "max_complexity": 18,
+   "issue_count": 1,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/ai/review.py",
+   "sloc": 101,
+   "max_complexity": 8,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/ai/text.py",
+   "sloc": 57,
+   "max_complexity": 7,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/analyzers/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/analyzers/architecture.py",
+   "sloc": 369,
+   "max_complexity": 22,
+   "issue_count": 9,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/chunking.py",
+   "sloc": 100,
+   "max_complexity": 20,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/cli.py",
+   "sloc": 26,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/analyzers/duplication.py",
+   "sloc": 115,
+   "max_complexity": 12,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/analyzers/engine.py",
+   "sloc": 219,
+   "max_complexity": 25,
+   "issue_count": 4,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/external.py",
+   "sloc": 210,
+   "max_complexity": 21,
+   "issue_count": 5,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/functions.py",
+   "sloc": 129,
+   "max_complexity": 15,
+   "issue_count": 2,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/analyzers/javascript.py",
+   "sloc": 81,
+   "max_complexity": 32,
+   "issue_count": 3,
+   "worst_severity": "high"
+  },
+  {
+   "path": "backend/app/analyzers/languages.py",
+   "sloc": 116,
+   "max_complexity": 17,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/metrics.py",
+   "sloc": 94,
+   "max_complexity": 10,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/analyzers/scoring.py",
+   "sloc": 129,
+   "max_complexity": 18,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/secrets.py",
+   "sloc": 77,
+   "max_complexity": 10,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/analyzers/source.py",
+   "sloc": 134,
+   "max_complexity": 18,
+   "issue_count": 1,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/analyzers/types.py",
+   "sloc": 142,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/analyzers/unused.py",
+   "sloc": 70,
+   "max_complexity": 19,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/api/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/api/account.py",
+   "sloc": 135,
+   "max_complexity": 15,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/api/analyses.py",
+   "sloc": 153,
+   "max_complexity": 22,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/api/auth.py",
+   "sloc": 63,
+   "max_complexity": 4,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/api/chat.py",
+   "sloc": 40,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/api/deps.py",
+   "sloc": 26,
+   "max_complexity": 4,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/api/repositories.py",
+   "sloc": 120,
+   "max_complexity": 7,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/core/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/core/config.py",
+   "sloc": 56,
+   "max_complexity": 4,
+   "issue_count": 1,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/core/database.py",
+   "sloc": 26,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/core/errors.py",
+   "sloc": 25,
+   "max_complexity": 1,
+   "issue_count": 8,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/app/core/logging.py",
+   "sloc": 25,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/core/rate_limit.py",
+   "sloc": 47,
+   "max_complexity": 5,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/core/security.py",
+   "sloc": 35,
+   "max_complexity": 4,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/main.py",
+   "sloc": 85,
+   "max_complexity": 9,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/models/__init__.py",
+   "sloc": 23,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/models/entities.py",
+   "sloc": 259,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/repositories/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/repositories/queries.py",
+   "sloc": 111,
+   "max_complexity": 5,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/schemas/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/schemas/api.py",
+   "sloc": 239,
+   "max_complexity": 4,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/services/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/services/analysis.py",
+   "sloc": 189,
+   "max_complexity": 15,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/services/chat.py",
+   "sloc": 47,
+   "max_complexity": 9,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/services/ingest.py",
+   "sloc": 152,
+   "max_complexity": 12,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/services/reports.py",
+   "sloc": 214,
+   "max_complexity": 17,
+   "issue_count": 1,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/app/services/review.py",
+   "sloc": 57,
+   "max_complexity": 7,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/services/runner.py",
+   "sloc": 67,
+   "max_complexity": 8,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/workers/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/app/workers/tasks.py",
+   "sloc": 47,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/migrations/env.py",
+   "sloc": 22,
+   "max_complexity": 3,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "backend/migrations/versions/0001_initial.py",
+   "sloc": 347,
+   "max_complexity": 1,
+   "issue_count": 2,
+   "worst_severity": "high"
+  },
+  {
+   "path": "backend/scripts/export_demo.py",
+   "sloc": 78,
+   "max_complexity": 23,
+   "issue_count": 1,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/tests/__init__.py",
+   "sloc": 0,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/tests/conftest.py",
+   "sloc": 97,
+   "max_complexity": 5,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "backend/tests/test_ai.py",
+   "sloc": 254,
+   "max_complexity": 8,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/tests/test_api.py",
+   "sloc": 147,
+   "max_complexity": 10,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/tests/test_auth.py",
+   "sloc": 55,
+   "max_complexity": 5,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "backend/tests/test_engine.py",
+   "sloc": 202,
+   "max_complexity": 11,
+   "issue_count": 2,
+   "worst_severity": "high"
+  },
+  {
+   "path": "backend/tests/test_ingest.py",
+   "sloc": 73,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/e2e/app.spec.ts",
+   "sloc": 99,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/e2e/fake-ai.mjs",
+   "sloc": 48,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/e2e/helpers.ts",
+   "sloc": 67,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/eslint.config.js",
+   "sloc": 11,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/playwright.config.ts",
+   "sloc": 46,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/scripts/screenshots.mjs",
+   "sloc": 52,
+   "max_complexity": 3,
+   "issue_count": 1,
+   "worst_severity": "info"
+  },
+  {
+   "path": "frontend/src/app.tsx",
+   "sloc": 49,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/add-repository.tsx",
+   "sloc": 131,
+   "max_complexity": 12,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/components/charts.tsx",
+   "sloc": 108,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/issue-card.tsx",
+   "sloc": 65,
+   "max_complexity": 10,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/markdown.tsx",
+   "sloc": 19,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/misc.tsx",
+   "sloc": 86,
+   "max_complexity": 6,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/score.tsx",
+   "sloc": 94,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/severity.tsx",
+   "sloc": 50,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/spectrum.tsx",
+   "sloc": 110,
+   "max_complexity": 5,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "frontend/src/components/states.tsx",
+   "sloc": 77,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/ui/button.tsx",
+   "sloc": 35,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/ui/dialog.tsx",
+   "sloc": 35,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/ui/form.tsx",
+   "sloc": 35,
+   "max_complexity": 4,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/components/ui/menu.tsx",
+   "sloc": 40,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/layouts/app-shell.tsx",
+   "sloc": 131,
+   "max_complexity": 4,
+   "issue_count": 1,
+   "worst_severity": "low"
+  },
+  {
+   "path": "frontend/src/layouts/repository-layout.tsx",
+   "sloc": 209,
+   "max_complexity": 20,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/lib/api.ts",
+   "sloc": 85,
+   "max_complexity": 11,
+   "issue_count": 2,
+   "worst_severity": "low"
+  },
+  {
+   "path": "frontend/src/lib/format.ts",
+   "sloc": 62,
+   "max_complexity": 5,
+   "issue_count": 1,
+   "worst_severity": "info"
+  },
+  {
+   "path": "frontend/src/lib/graph.test.ts",
+   "sloc": 78,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/lib/graph.ts",
+   "sloc": 146,
+   "max_complexity": 20,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/lib/lib.test.ts",
+   "sloc": 43,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/lib/queries.ts",
+   "sloc": 40,
+   "max_complexity": 3,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/lib/theme.ts",
+   "sloc": 19,
+   "max_complexity": 2,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/lib/types.ts",
+   "sloc": 279,
+   "max_complexity": 0,
+   "issue_count": 1,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/lib/utils.ts",
+   "sloc": 3,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/main.tsx",
+   "sloc": 27,
+   "max_complexity": 4,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/pages/architecture.tsx",
+   "sloc": 530,
+   "max_complexity": 11,
+   "issue_count": 6,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/pages/auth.tsx",
+   "sloc": 92,
+   "max_complexity": 16,
+   "issue_count": 2,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/pages/chat.tsx",
+   "sloc": 248,
+   "max_complexity": 15,
+   "issue_count": 3,
+   "worst_severity": "medium"
+  },
+  {
+   "path": "frontend/src/pages/dashboard.tsx",
+   "sloc": 142,
+   "max_complexity": 8,
+   "issue_count": 2,
+   "worst_severity": "low"
+  },
+  {
+   "path": "frontend/src/pages/issues.tsx",
+   "sloc": 241,
+   "max_complexity": 16,
+   "issue_count": 3,
+   "worst_severity": "high"
+  },
+  {
+   "path": "frontend/src/pages/landing.tsx",
+   "sloc": 360,
+   "max_complexity": 8,
+   "issue_count": 3,
+   "worst_severity": "high"
+  },
+  {
+   "path": "frontend/src/pages/overview.tsx",
+   "sloc": 342,
+   "max_complexity": 18,
+   "issue_count": 5,
+   "worst_severity": "high"
+  },
+  {
+   "path": "frontend/src/pages/pages.test.tsx",
+   "sloc": 250,
+   "max_complexity": 6,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/src/pages/review.tsx",
+   "sloc": 145,
+   "max_complexity": 14,
+   "issue_count": 2,
+   "worst_severity": "low"
+  },
+  {
+   "path": "frontend/src/pages/settings.tsx",
+   "sloc": 233,
+   "max_complexity": 28,
+   "issue_count": 3,
+   "worst_severity": "high"
+  },
+  {
+   "path": "frontend/src/test-setup.ts",
+   "sloc": 10,
+   "max_complexity": 1,
+   "issue_count": 0,
+   "worst_severity": null
+  },
+  {
+   "path": "frontend/vite.config.ts",
+   "sloc": 15,
+   "max_complexity": 0,
+   "issue_count": 0,
+   "worst_severity": null
+  }
+ ],
+ "finding": {
+  "tool": "radon",
+  "rule_id": "complexity/cyclomatic",
+  "category": "complexity",
+  "severity": "high",
+  "confidence": "high",
+  "path": "backend/app/analyzers/javascript.py",
+  "start_line": 16,
+  "end_line": 90,
+  "title": "Complexidade ciclomática 32 em javascript_findings",
+  "message": "A função tem 32 caminhos independentes (limite: 25). Cada caminho precisa de ao menos um teste.",
+  "recommendation": "Extraia blocos condicionais para funções nomeadas, use retornos antecipados ou troque cadeias de if por uma tabela de despacho.",
+  "evidence": "def javascript_findings(source: SourceFile) -> list[Finding]:\n    findings: list[Finding] = []\n\n    def add(node: Node, rule: str, category: Category, severity: Severity, title: str, message: str,\n            recommendation: str, confidence: Confidence = Confidence.HIGH) -> None:  # fmt: skip\n        start, end = node.start_point[0] + 1, node.end_point[0] + 1\n        findings.append(\n            Finding(\n                tool=\"tree-sitter\", rule_id=rule, category=category, severity=severity, confidence=confidence,\n                path=source.path, start_line=start, end_line=end, title=title, message=message,\n                recommendation=recommendation, evidence=source.snippet(start, end, 6), in_test=source.is_test,\n            )\n        )  # fmt: skip\n\n…",
+  "cwe": null,
+  "in_test": false,
+  "also_detected_by": [],
+  "fingerprint": "1604bfe39083b2a851771a941493a32c"
+ },
+ "imports": [
+  {
+   "source": "frontend/src/pages",
+   "target": "frontend/src/lib",
+   "count": 36
+  },
+  {
+   "source": "frontend/src/pages",
+   "target": "frontend/src/components",
+   "count": 30
+  },
+  {
+   "source": "frontend/src/components",
+   "target": "frontend/src/lib",
+   "count": 19
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/core",
+   "count": 18
+  },
+  {
+   "source": "frontend/src/pages",
+   "target": "frontend/src/components/ui",
+   "count": 14
+  },
+  {
+   "source": "backend/app/services",
+   "target": "backend/app/core",
+   "count": 10
+  },
+  {
+   "source": "frontend/src/layouts",
+   "target": "frontend/src/lib",
+   "count": 10
+  },
+  {
+   "source": "frontend/src",
+   "target": "frontend/src/pages",
+   "count": 9
+  },
+  {
+   "source": "backend/app/services",
+   "target": "backend/app/ai",
+   "count": 8
+  },
+  {
+   "source": "backend/app/ai",
+   "target": "backend/app/core",
+   "count": 7
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/models",
+   "count": 6
+  },
+  {
+   "source": "backend/app",
+   "target": "backend/app/api",
+   "count": 6
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/schemas",
+   "count": 5
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/services",
+   "count": 5
+  },
+  {
+   "source": "frontend/src/layouts",
+   "target": "frontend/src/components",
+   "count": 5
+  },
+  {
+   "source": "frontend/src/layouts",
+   "target": "frontend/src/components/ui",
+   "count": 5
+  },
+  {
+   "source": "frontend/src/pages",
+   "target": "frontend/src/layouts",
+   "count": 5
+  },
+  {
+   "source": "backend/app/ai",
+   "target": "backend/app/models",
+   "count": 4
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/ai",
+   "count": 4
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/repositories",
+   "count": 4
+  },
+  {
+   "source": "backend/app",
+   "target": "backend/app/core",
+   "count": 4
+  },
+  {
+   "source": "backend/app/services",
+   "target": "backend/app/analyzers",
+   "count": 4
+  },
+  {
+   "source": "backend/app/services",
+   "target": "backend/app/models",
+   "count": 4
+  },
+  {
+   "source": "backend/scripts",
+   "target": "backend/app/analyzers",
+   "count": 4
+  },
+  {
+   "source": "frontend/src/components",
+   "target": "frontend/src/components/ui",
+   "count": 4
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/analyzers",
+   "count": 3
+  },
+  {
+   "source": "backend/app/services",
+   "target": "backend/app/repositories",
+   "count": 3
+  },
+  {
+   "source": "backend/app/workers",
+   "target": "backend/app/core",
+   "count": 3
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app/workers",
+   "count": 2
+  },
+  {
+   "source": "backend/app/workers",
+   "target": "backend/app/services",
+   "count": 2
+  },
+  {
+   "source": "backend/migrations",
+   "target": "backend/app/models",
+   "count": 2
+  },
+  {
+   "source": "backend/scripts",
+   "target": "backend/app/ai",
+   "count": 2
+  },
+  {
+   "source": "frontend/src",
+   "target": "frontend/src/layouts",
+   "count": 2
+  },
+  {
+   "source": "frontend/src/components/ui",
+   "target": "frontend/src/lib",
+   "count": 2
+  },
+  {
+   "source": "frontend/src",
+   "target": "frontend/src/lib",
+   "count": 2
+  },
+  {
+   "source": "backend/app/ai",
+   "target": "backend/app/analyzers",
+   "count": 1
+  },
+  {
+   "source": "backend/app/api",
+   "target": "backend/app",
+   "count": 1
+  },
+  {
+   "source": "backend/app",
+   "target": "backend/app/services",
+   "count": 1
+  },
+  {
+   "source": "backend/app/models",
+   "target": "backend/app/core",
+   "count": 1
+  },
+  {
+   "source": "backend/app/repositories",
+   "target": "backend/app/core",
+   "count": 1
+  },
+  {
+   "source": "backend/app/repositories",
+   "target": "backend/app/models",
+   "count": 1
+  },
+  {
+   "source": "backend/app/services",
+   "target": "backend/app/schemas",
+   "count": 1
+  },
+  {
+   "source": "backend/migrations",
+   "target": "backend/app/core",
+   "count": 1
+  },
+  {
+   "source": "frontend/src",
+   "target": "frontend/src/components",
+   "count": 1
+  },
+  {
+   "source": "frontend/src",
+   "target": "frontend/src/components/ui",
+   "count": 1
+  },
+  {
+   "source": "frontend/src/pages",
+   "target": "frontend/src",
+   "count": 1
+  }
+ ],
+ "search": {
+  "question": "Como as senhas são protegidas?",
+  "hits": [
+   {
+    "path": "backend/app/core/security.py",
+    "start_line": 18,
+    "end_line": 19,
+    "symbol": "hash_password"
+   },
+   {
+    "path": "backend/app/core/security.py",
+    "start_line": 22,
+    "end_line": 26,
+    "symbol": "verify_password"
+   },
+   {
+    "path": "backend/app/api/auth.py",
+    "start_line": 53,
+    "end_line": 63,
+    "symbol": "login"
+   }
+  ]
+ }
+}

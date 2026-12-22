@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Regra de cor do produto: tons frios descrevem estrutura; tons quentes só aparecem onde há problema. */
+:root {
+  --bg: #0a0c16;
+  --surface: #10131f;
+  --raised: #171b2b;
+  --line: #242a41;
+  --line-strong: #3a4263;
+  --ink: #e9ebf6;
+  --soft: #a7aecb;
+  --faint: #828aac;
+  --violet: #8f7bff;
+  --violet-ink: #b3a5ff;
+  --violet-fill: #6a4df4;
+  --blue: #4a90e2;
+  --critical: #ff4d7d;
+  --high: #ff8a4c;
+  --medium: #eebc48;
+  --low: #64a5f5;
+  --info: #828aac;
+  --good: #43c59e;
+  --lang-1: #8f7bff;
+  --lang-2: #2ba06e;
+  --lang-3: #4a90e2;
+  --lang-4: #c77d2e;
+  --lang-5: #d1609c;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f3f4fa;
+  --surface: #ffffff;
+  --raised: #eceef7;
+  --line: #d9dcea;
+  --line-strong: #aab0cc;
+  --ink: #161a2e;
+  --soft: #4c5373;
+  --faint: #646b8c;
+  --violet: #6a4df4;
+  --violet-ink: #5637d8;
+  --blue: #2f73cc;
+  --critical: #cc1f52;
+  --high: #c4500f;
+  --medium: #936800;
+  --low: #2a6cc4;
+  --info: #646b8c;
+  --good: #0f7a5b;
+  --lang-1: #6a4df4;
+  --lang-2: #0f8559;
+  --lang-3: #2f73cc;
+  --lang-4: #b0681c;
+  --lang-5: #b8447f;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-violet: var(--violet);
+  --color-violet-ink: var(--violet-ink);
+  --color-violet-fill: var(--violet-fill);
+  --color-blue: var(--blue);
+  --color-critical: var(--critical);
+  --color-high: var(--high);
+  --color-medium: var(--medium);
+  --color-low: var(--low);
+  --color-info: var(--info);
+  --color-good: var(--good);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--violet) 40%, transparent);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sweep {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.animate-appear {
+  animation: appear 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* React Flow com as cores do produto */
+.react-flow {
+  --xy-background-color: var(--bg);
+  --xy-edge-stroke: var(--line-strong);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--raised);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+  --xy-minimap-background-color: var(--surface);
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__attribution a {
+  color: var(--faint);
+}
+
+.prose-chat > * + * {
+  margin-top: 0.7em;
+}
+.prose-chat ul,
+.prose-chat ol {
+  padding-left: 1.3em;
+  list-style: disc;
+}
+.prose-chat ol {
+  list-style: decimal;
+}
+.prose-chat code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--raised);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose-chat pre {
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+}
+.prose-chat pre code {
+  background: none;
+  padding: 0;
+}
+.prose-chat blockquote {
+  border-left: 2px solid var(--medium);
+  padding-left: 0.9em;
+  color: var(--soft);
+}
+.prose-chat a {
+  color: var(--violet-ink);
+  text-decoration: underline;
+}
+.prose-chat table {
+  display: block;
+  overflow-x: auto;
+}
+.prose-chat td,
+.prose-chat th {
+  border: 1px solid var(--line);
+  padding: 0.3em 0.6em;
+}

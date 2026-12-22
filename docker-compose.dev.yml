@@ -1,0 +1,16 @@
+# Desenvolvimento: publica a API para o Vite e recarrega o código montado.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up api worker
+services:
+  api:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      CODESENSE_ENVIRONMENT: development
+    volumes:
+      - ./backend:/srv:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+  worker:
+    environment:
+      CODESENSE_ENVIRONMENT: development
+    volumes:
+      - ./backend:/srv:ro
