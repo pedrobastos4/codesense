@@ -27,7 +27,6 @@ Nada em aberto.
 ## Problemas encontrados
 
 - [ ] **IA real não testada.** Revisão e chat só rodaram com respostas simuladas. Falta uma chave de API.
-- [ ] **CI ainda não executado no GitHub.** Os mesmos passos foram rodados localmente, exceto os testes ponta a ponta em Linux.
 - [ ] No Windows, fora do contêiner, o Semgrep foi bloqueado pelo sistema em parte dos testes e depois voltou a rodar. Quando falha, a análise segue sem ele e avisa.
 - [ ] A consulta ao OSV.dev só foi testada com respostas simuladas.
 

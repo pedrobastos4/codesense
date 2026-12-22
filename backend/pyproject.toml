@@ -63,6 +63,8 @@ ignore_missing_imports = true
 check_untyped_defs = true
 
 [tool.pytest.ini_options]
+# As fixtures são projetos analisados pelo motor, não testes do CodeSense.
+norecursedirs = ["fixtures"]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
 markers = ["postgres: exige um PostgreSQL real (CODESENSE_TEST_POSTGRES_URL)"]
