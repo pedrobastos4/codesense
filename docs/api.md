@@ -20,6 +20,7 @@ curl -b cookies.txt http://localhost:8080/api/v1/repositories
 | --- | --- | --- |
 | POST | `/auth/register`, `/auth/login`, `/auth/logout` | Conta e sessão |
 | GET | `/auth/me` | Pessoa autenticada |
+| POST | `/auth/password` | Troca a senha e encerra as outras sessões |
 | GET | `/dashboard` | Resumo dos repositórios |
 | GET, POST | `/repositories` | Lista; adiciona do GitHub ou de pasta autorizada e já analisa |
 | POST | `/repositories/upload` | Envia um `.zip` no campo `file` |

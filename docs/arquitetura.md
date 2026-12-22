@@ -62,11 +62,9 @@ Se o worker cair, a análise deixa de bloquear o repositório depois do tempo m�
 | CSRF | Cabeçalho `X-CodeSense-Client` obrigatório em escritas; sem CORS |
 | Senhas | Argon2 e limite de tentativas |
 | Chave de IA do usuário | Cifrada no banco, nunca devolvida pela API, descartada se o endereço do provedor mudar |
-| SSRF pelo endereço de IA | Só `https` e endereços públicos, salvo liberação explícita |
+| SSRF pelo endereço de IA | Só `https` e endereços públicos, salvo liberação explícita. A conexão usa o mesmo IP que foi validado |
 | Injeção de prompt | Código delimitado por marcas aleatórias e resposta validada contra as evidências |
 | Credenciais encontradas no código | Mascaradas antes de gravar, exibir ou enviar à IA |
-
-Risco residual conhecido: o endereço de IA é validado antes da conexão, e um DNS controlado por um atacante poderia mudar de resposta entre a validação e o uso. Em instalações públicas, restrinja também a saída de rede dos contêineres.
 
 ## Decisões
 

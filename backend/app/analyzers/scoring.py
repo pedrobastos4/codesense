@@ -134,6 +134,7 @@ def _debt(findings: list[Finding]) -> tuple[list[DebtSource], list[DebtSource]]:
 
 # Regras cujo título inclui dados da ocorrência precisam de um rótulo genérico.
 RULE_LABELS = {
+    "dependency/vulnerable": "Dependências com falha conhecida",
     "complexity/cyclomatic": "Complexidade ciclomática alta",
     "complexity/deep-nesting": "Aninhamento excessivo",
     "size/function-length": "Funções longas",

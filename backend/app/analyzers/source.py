@@ -58,6 +58,9 @@ def node_text(node: Node | None) -> str:
     return node.text.decode("utf-8", "replace") if node is not None and node.text else ""
 
 
+_last_tree: list = []
+
+
 @dataclass
 class SourceFile:
     path: str
@@ -78,15 +81,20 @@ class SourceFile:
     def lines(self) -> list[str]:
         return self.text.split("\n")
 
-    @cached_property
+    @property
     def tree(self) -> Tree:
+        """Só a última árvore fica na memória: guardar todas passaria de gigabytes em projetos grandes."""
+        if _last_tree and _last_tree[0] is self:
+            return _last_tree[1]
         if self.language == "Python":
             kind = "python"
         elif self.language == "JavaScript":
             kind = "javascript"
         else:
             kind = "tsx" if self.path.lower().endswith(".tsx") else "typescript"
-        return _parser(kind).parse(self.raw)
+        tree = _parser(kind).parse(self.raw)
+        _last_tree[:] = [self, tree]
+        return tree
 
     def snippet(self, start: int, end: int, max_lines: int = 14) -> str:
         stop = min(end, start + max_lines - 1)

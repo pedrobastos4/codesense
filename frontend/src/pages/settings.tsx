@@ -189,6 +189,47 @@ function SettingsForm({ saved }: { saved: Settings }) {
   )
 }
 
+function PasswordForm() {
+  const [form, setForm] = useState({ current_password: '', new_password: '' })
+  const change = useMutation({
+    mutationFn: () => api.changePassword(form),
+    onSuccess: () => setForm({ current_password: '', new_password: '' }),
+  })
+  const bind = (name: keyof typeof form) => ({
+    type: 'password',
+    required: true,
+    maxLength: 128,
+    value: form[name],
+    onChange: (e: { target: { value: string } }) => {
+      setForm({ ...form, [name]: e.target.value })
+      change.reset()
+    },
+  })
+  return (
+    <form
+      className="mt-5 space-y-4 border-t pt-5"
+      onSubmit={(e: FormEvent) => {
+        e.preventDefault()
+        change.mutate()
+      }}
+    >
+      <Field label="Senha atual">
+        <Input {...bind('current_password')} autoComplete="current-password" />
+      </Field>
+      <Field label="Nova senha" hint="Ao menos 10 caracteres. Os outros aparelhos serão desconectados.">
+        <Input {...bind('new_password')} autoComplete="new-password" minLength={10} />
+      </Field>
+      {change.isError && <FormError>{change.error.message}</FormError>}
+      <Button type="submit" variant="outline" disabled={change.isPending}>
+        {change.isPending && <Loader2 className="animate-spin" />} Trocar senha
+      </Button>
+      <p role="status" className="text-sm text-soft">
+        {change.isSuccess && 'Senha trocada'}
+      </p>
+    </form>
+  )
+}
+
 export default function SettingsPage() {
   const query = useSettings()
   const me = useMe()
@@ -205,6 +246,7 @@ export default function SettingsPage() {
           <Panel title="Conta">
             <p className="font-medium">{me.data?.name}</p>
             <p className="truncate text-sm text-soft">{me.data?.email}</p>
+            <PasswordForm />
           </Panel>
           <Panel title="Uso de IA">
             <dl className="space-y-2 text-sm">

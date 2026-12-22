@@ -8,7 +8,7 @@
 - Imports dinâmicos, injeção de dependência e reflexão não aparecem no grafo.
 - “Código sem uso” é uma busca por nome: pode errar com plugins e bibliotecas consumidas de fora.
 - As regras de segurança são poucas e escolhidas a dedo, sem rastrear dados entre funções. Ausência de achados não significa ausência de falhas.
-- Dependências externas são listadas, mas não verificadas contra bases de vulnerabilidades.
+- A verificação de vulnerabilidades em dependências vem desligada e só cobre versões exatas de npm e PyPI. Ela foi testada com respostas simuladas, ainda não com o serviço real.
 - Mensagens originais do Ruff aparecem em inglês.
 - O histórico de commits não é analisado.
 
@@ -16,7 +16,7 @@
 
 - Repositórios privados do GitHub não são aceitos. Baixe o `.zip` e envie-o.
 - Só GitHub. GitLab e Bitbucket entram por `.zip`.
-- Não há equipes, permissões compartilhadas, recuperação de senha, confirmação de e-mail nem troca de senha pela interface.
+- Não há equipes, permissões compartilhadas, recuperação de senha nem confirmação de e-mail.
 - Não há análise automática a cada push nem comentários em pull requests.
 - O PDF traz os 60 achados mais graves; o JSON traz todos.
 - A interface existe só em português.
@@ -29,6 +29,5 @@
 
 ## Operação
 
-- O endereço do provedor de IA é validado antes da conexão, mas não fixado a um IP. Veja o [risco residual](arquitetura.md#segurança).
-- Os limites de tamanho e o desempenho não foram medidos com repositórios próximos do máximo permitido.
+- Projetos grandes demoram: cerca de um minuto a cada 3 mil arquivos, medido com um projeto sintético. Acima de 5 mil achados a lista é cortada, mas a nota considera todos.
 - No Windows, fora do contêiner, políticas do sistema podem bloquear o Semgrep. A análise segue sem ele e registra a ausência.

@@ -8,11 +8,11 @@ from sqlalchemy.exc import IntegrityError
 
 from app.api.deps import SESSION_COOKIE, CurrentUser, Db, client_ip
 from app.core.config import get_settings
-from app.core.errors import Conflict, Forbidden, Unauthorized
+from app.core.errors import AppError, Conflict, Forbidden, Unauthorized
 from app.core.rate_limit import check_rate
 from app.core.security import hash_password, hash_token, new_session_token, verify_password
 from app.models import User, UserSession, now
-from app.schemas.api import LoginIn, RegisterIn, UserOut
+from app.schemas.api import LoginIn, PasswordIn, RegisterIn, UserOut
 
 router = APIRouter(prefix="/auth", tags=["autenticação"])
 
@@ -70,6 +70,19 @@ def logout(request: Request, response: Response, db: Db) -> None:
         db.execute(delete(UserSession).where(UserSession.token_hash == hash_token(token)))
         db.commit()
     response.delete_cookie(SESSION_COOKIE, path="/")
+
+
+@router.post("/password", response_model=UserOut)
+def change_password(data: PasswordIn, user: CurrentUser, request: Request, response: Response, db: Db) -> User:
+    """Troca a senha e encerra as sessões abertas em outros aparelhos."""
+    check_rate("password", str(user.id), get_settings().login_limit_per_minute, 60)
+    if not verify_password(user.password_hash, data.current_password):
+        # 400, e não 401: a sessão continua válida.
+        raise AppError("A senha atual não confere.")
+    user.password_hash = hash_password(data.new_password)
+    db.execute(delete(UserSession).where(UserSession.user_id == user.id))
+    _start_session(db, user, request, response)
+    return user
 
 
 @router.get("/me", response_model=UserOut)

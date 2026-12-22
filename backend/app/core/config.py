@@ -42,6 +42,9 @@ class Settings(BaseSettings):
     tool_timeout: int = 300
     analyses_kept_per_repository: int = 30
 
+    # Envia nome e versão das dependências públicas ao OSV.dev. Desligado: nada sai sem decisão de quem instala.
+    vulnerability_check: bool = False
+
     # Limites de uso
     rate_limit_enabled: bool = True
     login_limit_per_minute: int = 10

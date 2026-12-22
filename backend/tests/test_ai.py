@@ -331,3 +331,21 @@ def test_search_prefers_the_implementation_over_its_tests():
     ]
     assert search(chunks, "Como os erros são tratados?", embedder)[0].chunk.path == "app/errors.py"
     assert search(chunks, "Quais testes cobrem os erros?", embedder)[0].chunk.path == "tests/test_errors.py"
+
+
+def test_connection_uses_the_validated_address(monkeypatch):
+    from app.ai import net
+
+    answers = iter(["93.184.216.34", "127.0.0.1"])
+    monkeypatch.setattr(net.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", (next(answers), 443))])
+    sent = []
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", lambda _self, r: sent.append(r) or httpx.Response(200))
+    client = httpx.Client(transport=net.PinnedTransport())
+
+    client.get("https://ia.example.com/v1/models")
+    assert sent[0].url.host == "93.184.216.34"
+    assert sent[0].headers["host"] == "ia.example.com"
+    assert sent[0].extensions["sni_hostname"] == "ia.example.com"
+    with pytest.raises(AppError):  # o DNS passou a apontar para dentro da rede
+        client.get("https://ia.example.com/v1/models")
+    assert len(sent) == 1

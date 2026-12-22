@@ -11,6 +11,7 @@ O CodeSense lê um repositório inteiro, dá uma nota de 0 a 100 que você conse
 - **Análise de repositórios** do GitHub ou enviados em `.zip`. Nada do projeto analisado é executado ou instalado.
 - **Quality Score** aberto: seis categorias, pesos visíveis, quanto cada uma tira da nota e evolução entre análises.
 - **Achados com evidência**: arquivo, linha, trecho, severidade, confiança e a ferramenta que detectou.
+- **Falhas conhecidas em dependências**, pelo OSV.dev. Opcional e desligado por padrão.
 - **Mapa da arquitetura** a partir dos imports, com ciclos, módulos centrais e filtros.
 - **Revisão com IA** sobre os achados comprovados. Itens que citam evidências inexistentes são descartados.
 - **Chat com o código** que cita as fontes e avisa quando não encontra evidência.
@@ -80,8 +81,7 @@ A [lista completa](docs/limitacoes.md) está na documentação.
 
 - Repositórios privados por GitHub App
 - Análise a cada push e comentários em pull requests
-- Verificação de vulnerabilidades em dependências
 - Lint para JavaScript e TypeScript com configuração própria
-- Equipes e recuperação de senha
+- Equipes e recuperação de senha por e-mail
 
 O andamento está em [TASKS.md](TASKS.md).

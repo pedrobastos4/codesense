@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ import pytest
 from app.analyzers.engine import analyze
 from app.analyzers.source import Limits, discover
 from app.analyzers.types import Category, Severity
-from tests.conftest import semgrep_works
+from tests.conftest import FIXTURES, semgrep_works
 
 
 def rules(result, path=None):
@@ -255,7 +256,7 @@ def test_noqa_lowers_confidence_without_hiding_the_finding(analyses):
 
 def test_merged_finding_keeps_the_explanation_of_our_rule():
     from app.analyzers.engine import _consolidate
-    from app.analyzers.types import AnalysisResult, Category, Finding, Severity
+    from app.analyzers.types import Category, Finding, Severity
 
     def finding(tool: str, title: str, recommendation: str) -> Finding:
         return Finding(
@@ -265,6 +266,19 @@ def test_merged_finding_keeps_the_explanation_of_our_rule():
 
     ours = finding("semgrep", "Execução dinâmica de código", "Use ast.literal_eval.")
     for order in ([ours, finding("ruff", "Uso", "Consulte")], [finding("ruff", "Uso", "Consulte"), ours]):
-        [merged] = _consolidate([f.model_copy(deep=True) for f in order], AnalysisResult())
+        [merged] = _consolidate([f.model_copy(deep=True) for f in order])
         assert (merged.title, merged.recommendation) == ("Execução dinâmica de código", "Use ast.literal_eval.")
         assert len(merged.also_detected_by) == 1
+
+
+def test_score_counts_findings_beyond_the_stored_limit(tmp_path, monkeypatch):
+    from app.analyzers import engine
+
+    shutil.copytree(FIXTURES / "complex", tmp_path / "p")
+    complete = engine.analyze(tmp_path / "p")
+    monkeypatch.setattr(engine, "MAX_FINDINGS", 1)
+    limited = engine.analyze(tmp_path / "p")
+    assert len(complete.findings) > 1
+    assert len(limited.findings) == 1
+    assert limited.score.overall == complete.score.overall
+    assert any("A nota considera todos" in note for note in limited.limitations)

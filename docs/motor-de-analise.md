@@ -76,6 +76,16 @@ O grafo vem dos `import`. São resolvidos imports relativos, pacotes do próprio
 - **Módulo muito conectado:** 15 ou mais ligações, com ao menos 4 em cada direção.
 - **Instabilidade:** saídas ÷ (entradas + saídas). Perto de 0, muitos dependem dele; perto de 1, ele depende de muitos.
 
+## Vulnerabilidades em dependências
+
+Com `CODESENSE_VULNERABILITY_CHECK=true`, o worker consulta o [OSV.dev](https://osv.dev) depois do motor, que continua sem acesso à rede.
+
+- **O que é lido:** `package-lock.json`, `uv.lock`, `poetry.lock` e linhas `pacote==versão` de `requirements*.txt`. Sem versão exata não há consulta. `yarn.lock` e `pnpm-lock.yaml` ainda não são lidos.
+- **O que é enviado:** ecossistema, nome e versão. Pacotes de registros privados ficam de fora, assim como `requirements` com índice próprio.
+- **O que aparece:** um achado de segurança por pacote, com os avisos e a versão corrigida. A confiança é média, ou baixa para dependências de desenvolvimento, porque o motor não verifica se o trecho vulnerável é usado.
+
+Um `requirements.txt` pode citar um pacote interno sem indicar o índice. Nesse caso, o nome seria enviado.
+
 ## Usar sem a interface
 
 Dentro de `backend`, com as dependências instaladas:

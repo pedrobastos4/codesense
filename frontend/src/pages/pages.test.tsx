@@ -266,3 +266,19 @@ it('avisa que a chave será descartada quando o destino muda e só envia chave d
   expect(await screen.findByLabelText(/Endereço da API/)).toBeInTheDocument()
   expect(screen.getByText(/a chave atual será descartada/)).toBeInTheDocument()
 })
+
+it('troca a senha e limpa os campos', async () => {
+  on('GET', '/settings', settings)
+  on('GET', '/auth/me', { id: 'u', name: 'Ana', email: 'ana@example.com', created_at: '' })
+  on('POST', '/auth/password', { id: 'u', name: 'Ana', email: 'ana@example.com', created_at: '' })
+  open(<SettingsPage />)
+  await userEvent.type(await screen.findByLabelText(/^Senha atual/), 'senha-antiga-1')
+  await userEvent.type(screen.getByLabelText(/^Nova senha/), 'senha-nova-22')
+  await userEvent.click(screen.getByRole('button', { name: 'Trocar senha' }))
+  expect(await screen.findByText('Senha trocada')).toBeInTheDocument()
+  expect(calls.find((c) => c.method === 'POST')!.body).toEqual({
+    current_password: 'senha-antiga-1',
+    new_password: 'senha-nova-22',
+  })
+  expect(screen.getByLabelText(/^Senha atual/)).toHaveValue('')
+})

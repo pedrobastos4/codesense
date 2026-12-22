@@ -83,6 +83,8 @@ export const api = {
   conversation: (id: string) => request<T.Conversation & { messages: T.Message[] }>(`/conversations/${id}`),
   deleteConversation: (id: string) => request<void>(`/conversations/${id}`, { method: 'DELETE' }),
   ask: (id: string, content: string) => post<T.Message[]>(`/conversations/${id}/messages`, { content }),
+  changePassword: (body: { current_password: string; new_password: string }) =>
+    post<T.User>('/auth/password', body),
   settings: () => request<T.Settings>('/settings'),
   saveSettings: (body: object) => request<T.Settings>('/settings', { method: 'PUT', body }),
   testAi: () => post<{ provider: string; model: string }>('/settings/test-ai'),

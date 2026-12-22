@@ -31,6 +31,7 @@ from app.models import (
 from app.repositories import queries
 from app.services import ingest
 from app.services.runner import run_engine
+from app.services.vulnerabilities import add_vulnerabilities
 
 log = structlog.get_logger()
 RANK = {severity.value: rank for rank, severity in enumerate(Severity)}
@@ -87,6 +88,7 @@ def execute_analysis(analysis_id: uuid.UUID) -> None:
             checkout = _fetch(repository, workspace)
             analysis.commit_sha, analysis.branch = checkout.commit_sha, checkout.branch
             result = run_engine(checkout.path, workspace / "result.json", progress)
+            add_vulnerabilities(result)
             progress("Gravando resultados", 95)
             embedder = get_embedder(queries.get_user_settings(db, repository.user_id))
             _persist(db, analysis, repository, result, embedder)

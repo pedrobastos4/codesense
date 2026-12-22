@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from app.ai.embeddings import Embedder, LocalEmbedder, OpenAICompatibleEmbedder
-from app.ai.net import validate_ai_url
+from app.ai.net import user_transport, validate_ai_url
 from app.ai.providers import AnthropicProvider, LLMProvider, OpenAICompatibleProvider
 from app.core.config import get_settings
 from app.core.errors import AIUnavailable
@@ -37,7 +37,9 @@ def get_llm(user: UserSettings | None) -> LLMProvider | None:
         return AnthropicProvider(key, user.ai_model, config.ai_timeout) if key else None
     if not user.ai_base_url or not user.ai_model:
         return None
-    return OpenAICompatibleProvider(validate_ai_url(user.ai_base_url), key, user.ai_model, config.ai_timeout)
+    return OpenAICompatibleProvider(
+        validate_ai_url(user.ai_base_url), key, user.ai_model, config.ai_timeout, transport=user_transport()
+    )
 
 
 def require_llm(user: UserSettings | None) -> LLMProvider:
@@ -49,5 +51,7 @@ def require_llm(user: UserSettings | None) -> LLMProvider:
 
 def get_embedder(user: UserSettings | None) -> Embedder:
     if user and user.embedding_provider == "openai_compatible" and user.ai_base_url and user.embedding_model:
-        return OpenAICompatibleEmbedder(validate_ai_url(user.ai_base_url), _user_key(user), user.embedding_model)
+        return OpenAICompatibleEmbedder(
+            validate_ai_url(user.ai_base_url), _user_key(user), user.embedding_model, transport=user_transport()
+        )
     return LocalEmbedder()

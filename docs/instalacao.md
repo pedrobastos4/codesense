@@ -39,6 +39,7 @@ Guarde o `CODESENSE_SECRET_KEY`: ele protege as chaves de IA salvas. Se mudar, e
 | `CODESENSE_PORT` | `8080` | Porta local da interface |
 | `CODESENSE_COOKIE_SECURE` | `false` | Use `true` com HTTPS |
 | `CODESENSE_REGISTRATION_ENABLED` | `true` | `false` impede novos cadastros |
+| `CODESENSE_VULNERABILITY_CHECK` | `false` | `true` consulta o OSV.dev sobre falhas conhecidas nas dependências |
 | `CODESENSE_AI_PROVIDER` | `none` | `anthropic` ou `openai_compatible` |
 | `CODESENSE_AI_API_KEY`, `CODESENSE_AI_MODEL`, `CODESENSE_AI_BASE_URL` | vazio | Provedor padrão da instalação |
 | `CODESENSE_AI_ALLOW_PRIVATE_ENDPOINTS` | `false` | Permite provedores na rede interna |

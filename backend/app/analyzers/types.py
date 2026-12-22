@@ -8,7 +8,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 
 
 class Severity(StrEnum):
@@ -118,6 +118,15 @@ class CodeChunk(BaseModel):
     content: str
 
 
+class PinnedPackage(BaseModel):
+    ecosystem: str  # npm | PyPI, como no OSV
+    name: str
+    version: str
+    path: str
+    line: int | None = None
+    dev: bool = False
+
+
 class ToolRun(BaseModel):
     name: str
     version: str = ""
@@ -162,6 +171,8 @@ class AnalysisResult(BaseModel):
     frameworks: list[dict] = Field(default_factory=list)
     config_files: list[str] = Field(default_factory=list)
     external_dependencies: list[dict] = Field(default_factory=list)
+    pinned_packages: list[PinnedPackage] = Field(default_factory=list)
+    findings_truncated: bool = False
     files: list[FileInfo] = Field(default_factory=list)
     functions: list[FunctionInfo] = Field(default_factory=list)
     findings: list[Finding] = Field(default_factory=list)

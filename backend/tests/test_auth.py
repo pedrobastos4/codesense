@@ -77,3 +77,20 @@ def test_login_is_rate_limited(anonymous):
 
 def test_oversized_json_is_refused(client):
     assert client.post(LOGIN, content=b"x" * 300_000).status_code == 413
+
+
+def test_changing_the_password_ends_other_sessions(client, make_client):
+    other = make_client(None)
+    assert other.post(LOGIN, json={"email": "ana@example.com", "password": PASSWORD}).status_code == 200
+    url, new = "/api/v1/auth/password", "outra-senha-bem-longa"
+
+    wrong = client.post(url, json={"current_password": "errada-errada", "new_password": new})
+    assert wrong.status_code == 400
+    assert client.post(url, json={"current_password": PASSWORD, "new_password": "curta"}).status_code == 422
+    assert other.get("/api/v1/auth/me").status_code == 200
+
+    assert client.post(url, json={"current_password": PASSWORD, "new_password": new}).status_code == 200
+    assert client.get("/api/v1/auth/me").status_code == 200
+    assert other.get("/api/v1/auth/me").status_code == 401
+    assert other.post(LOGIN, json={"email": "ana@example.com", "password": PASSWORD}).status_code == 401
+    assert other.post(LOGIN, json={"email": "ana@example.com", "password": new}).status_code == 200

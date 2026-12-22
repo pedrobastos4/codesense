@@ -14,6 +14,7 @@ from app.analyzers.external import run_ruff, run_semgrep
 from app.analyzers.functions import count_lines, extract_functions
 from app.analyzers.javascript import javascript_findings
 from app.analyzers.languages import DATA_LANGUAGES, detect_frameworks, is_config, parse_manifest
+from app.analyzers.locks import read_pinned_packages
 from app.analyzers.metrics import apply_radon, file_findings, function_findings
 from app.analyzers.scoring import compute_score
 from app.analyzers.secrets import redact, scan_secrets
@@ -78,13 +79,20 @@ def analyze(
     result.external_dependencies = [
         d | {"import_count": imported.get(d["name"], 0)} for d in {(m["ecosystem"], m["name"]): m for m in manifests}.values()
     ]  # fmt: skip
+    result.pinned_packages = read_pinned_packages(root, found.all_paths)
     result.frameworks = detect_frameworks(manifests, found.all_paths)
     result.config_files = sorted(p for p in found.all_paths if is_config(p))
     result.files = sorted(files.values(), key=lambda f: f.path)
     result.languages = _languages(result.files)
     result.loc, result.sloc = sum(f.loc for f in result.files), sum(f.sloc for f in result.files)
-    result.findings = _consolidate(findings, result)
-    result.score = compute_score(result)
+    result.findings = _consolidate(findings)
+    result.score = compute_score(result)  # antes do corte, para a nota considerar todos os achados
+    if len(result.findings) > MAX_FINDINGS:
+        result.limitations.append(
+            f"Foram mantidos {MAX_FINDINGS} de {len(result.findings)} achados, os mais graves primeiro. "
+            "A nota considera todos."
+        )
+        result.findings, result.findings_truncated = result.findings[:MAX_FINDINGS], True
     result.metrics = _metrics(result)
     result.tools = _tools(deep, ruff_run, semgrep_run)
 
@@ -124,7 +132,7 @@ def _analyze_files(sources: list[SourceFile], result: AnalysisResult) -> tuple[d
     return files, findings
 
 
-def _consolidate(findings: list[Finding], result: AnalysisResult) -> list[Finding]:
+def _consolidate(findings: list[Finding]) -> list[Finding]:
     """Une o mesmo problema visto por ferramentas diferentes, mascara segredos e ordena."""
     confidence = list(Confidence)
     findings.sort(key=lambda f: (SEVERITY_ORDER.index(f.severity), confidence.index(f.confidence)))
@@ -143,9 +151,6 @@ def _consolidate(findings: list[Finding], result: AnalysisResult) -> list[Findin
                 kept.recommendation = finding.recommendation or kept.recommendation
     unique = list(merged.values())
     unique.sort(key=lambda f: (SEVERITY_ORDER.index(f.severity), f.path, f.start_line or 0))
-    if len(unique) > MAX_FINDINGS:
-        result.limitations.append(f"Foram mantidos {MAX_FINDINGS} de {len(unique)} achados, os mais graves primeiro.")
-        unique = unique[:MAX_FINDINGS]
     seen: Counter[str] = Counter()
     for finding in unique:
         finding.evidence = redact(finding.evidence)
